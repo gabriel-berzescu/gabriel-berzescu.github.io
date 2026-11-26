@@ -1,0 +1,30 @@
+{
+  "owner": "gabriel-berzescu",
+  "hide": [],
+  "projects": {
+    "ebb": {
+      "title": "Ebb",
+      "blurb": "A small tidal island, about a kilometre across. No enemies, no quests, no map: look, and learn the water's timetable.",
+      "image": "thumbs/ebb.jpg",
+      "tag": "A place to walk"
+    },
+    "Xeno-Racer": {
+      "title": "Xeno-Racer",
+      "blurb": "A realistic racing game for the browser, built for a gamepad. A from-scratch vehicle simulation, seven circuits, rain and snow you can feel through the tyres.",
+      "image": "thumbs/xeno-racer.jpg",
+      "tag": "Racing game"
+    },
+    "atelier": {
+      "title": "Atelier",
+      "blurb": "A place where Claude paints. Every brushstroke placed by hand, and you can watch each painting being made.",
+      "image": "thumbs/atelier.jpg",
+      "tag": "Paintings"
+    },
+    "cyber-mandala": {
+      "title": "Cyber Mandala",
+      "blurb": "An interactive 3D mandala generator. Sacred geometry meets neon, grown from a seed in real time.",
+      "image": "thumbs/cyber-mandala.jpg",
+      "tag": "Generative art"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Berzescu</title>
+<meta name="description" content="Projects by Gabriel Berzescu, live in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23d9763f' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d9763f'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #fffdf9;
+    --ink: #1c1a17;
+    --muted: #6b655c;
+    --line: #e2dcd1;
+    --accent: #b9551f;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111315;
+      --surface: #181b1e;
+      --ink: #ece8e1;
+      --muted: #979087;
+      --line: #2a2e32;
+      --accent: #e58a55;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 72px 0 40px; }
+  h1 {
+    margin: 0;
+    font: 500 clamp(2.4rem, 7vw, 4.2rem)/1.02 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .lede { margin: 18px 0 0; max-width: 34em; color: var(--muted); font-size: 1.1rem; }
+  .lede a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    gap: 24px;
+    padding: 8px 0 72px;
+    list-style: none;
+    margin: 0;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover, .card:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px -18px rgb(0 0 0 / .45);
+  }
+  .shot {
+    aspect-ratio: 16 / 10;
+    background: var(--line) center / cover no-repeat;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .card:hover .shot img { transform: scale(1.03); }
+  .shot .glyph {
+    font: 500 5rem/1 "Iowan Old Style", Palatino, Georgia, serif;
+    color: rgb(255 255 255 / .9);
+  }
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .tag {
+    font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  .card h2 {
+    margin: 0;
+    font: 500 1.6rem/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; }
+  .card h2 a:focus-visible { outline: none; }
+  .card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .blurb { margin: 0; color: var(--muted); font-size: .98rem; }
+  .meta {
+    margin-top: auto; padding-top: 12px;
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: .82rem; color: var(--muted);
+  }
+  .meta a { position: relative; z-index: 1; color: inherit; text-underline-offset: 3px; }
+  .meta a:hover { color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 48px;
+    font-size: .85rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  }
+  footer a { color: inherit; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gabriel Berzescu</h1>
+    <p class="lede">Things I've made that run in the browser. Pick one and it opens right here.
+      The rest of my work is on <a id="gh" href="https://github.com/gabriel-berzescu">GitHub</a>.</p>
+  </header>
+
+  <ul class="grid" id="grid" aria-live="polite"></ul>
+
+  <footer>
+    <span id="status"></span>
+    <span>Served by GitHub Pages</span>
+  </footer>
+</div>
+
+<script>
+/*
+ * The list is the union of two sources:
+ *   1. projects.json  - hand-written titles, blurbs, images, order (listed first, in file order)
+ *   2. GitHub API     - every public repo of the owner with Pages enabled (added automatically)
+ * If the API is unreachable or rate-limited, the hand-written entries still render.
+ */
+const CACHE_KEY = 'pages-index-repos-v1';
+const CACHE_MS = 10 * 60 * 1000;
+const grid = document.getElementById('grid');
+const statusEl = document.getElementById('status');
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === 'class') n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+
+function hue(name) {
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return h;
+}
+
+function prettify(name) {
+  return name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+async function fetchRepos(owner) {
+  try {
+    const c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+    if (c && c.owner === owner && Date.now() - c.at < CACHE_MS) return c.repos;
+  } catch {}
+  const repos = [];
+  for (let page = 1; page <= 5; page++) {
+    const r = await fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=pushed&page=${page}`,
+      { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('GitHub API ' + r.status);
+    const batch = await r.json();
+    for (const x of batch) repos.push({
+      name: x.name, description: x.description, has_pages: x.has_pages,
+      html_url: x.html_url, pushed_at: x.pushed_at, homepage: x.homepage
+    });
+    if (batch.length < 100) break;
+  }
+  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ owner, at: Date.now(), repos })); } catch {}
+  return repos;
+}
+
+function card(p) {
+  const shot = el('div', { class: 'shot' });
+  if (p.image) {
+    shot.append(el('img', { src: p.image, alt: '', loading: 'lazy' }));
+  } else {
+    const h = hue(p.name);
+    shot.style.background = `linear-gradient(135deg, hsl(${h} 45% 34%), hsl(${(h + 50) % 360} 55% 22%))`;
+    shot.append(el('span', { class: 'glyph', 'aria-hidden': 'true' }, p.title.charAt(0)));
+  }
+  const meta = el('div', { class: 'meta' },
+    el('span', {}, p.url.replace(/^https?:\/\//, '')),
+    p.source ? el('a', { href: p.source }, 'Source') : null);
+  return el('li', { class: 'card' },
+    shot,
+    el('div', { class: 'body' },
+      p.tag ? el('span', { class: 'tag' }, p.tag) : null,
+      el('h2', {}, el('a', { href: p.url }, p.title)),
+      p.blurb ? el('p', { class: 'blurb' }, p.blurb) : null,
+      meta));
+}
+
+async function main() {
+  let cfg = { owner: 'gabriel-berzescu', projects: {}, hide: [] };
+  try {
+    const r = await fetch('projects.json', { cache: 'no-cache' });
+    if (r.ok) cfg = { ...cfg, ...(await r.json()) };
+  } catch {}
+  const owner = cfg.owner;
+  const site = `https://${owner}.github.io`;
+  const rootNames = new Set([`${owner}.github.io`.toLowerCase(), 'github-pages-root']);
+  const hidden = new Set((cfg.hide || []).map(s => s.toLowerCase()));
+  document.getElementById('gh').href = `https://github.com/${owner}`;
+
+  let repos = null;
+  try { repos = await fetchRepos(owner); } catch (e) { console.warn(e); }
+
+  const byName = new Map((repos || []).map(r => [r.name.toLowerCase(), r]));
+  const list = [];
+  const seen = new Set();
+
+  for (const [name, o] of Object.entries(cfg.projects || {})) {
+    const key = name.toLowerCase();
+    const repo = byName.get(key);
+    seen.add(key);
+    if (o.hidden || hidden.has(key)) continue;
+    const real = repo ? repo.name : name;
+    list.push({
+      name: real,
+      title: o.title || prettify(real),
+      blurb: o.blurb || (repo && repo.description) || '',
+      image: o.image, tag: o.tag,
+      url: o.url || `${site}/${real}/`,
+      source: o.source || (repo ? repo.html_url : `https://github.com/${owner}/${real}`)
+    });
+  }
+  for (const repo of repos || []) {
+    const key = repo.name.toLowerCase();
+    if (!repo.has_pages || seen.has(key) || hidden.has(key) || rootNames.has(key)) continue;
+    list.push({
+      name: repo.name,
+      title: prettify(repo.name),
+      blurb: repo.description || '',
+      url: `${site}/${repo.name}/`,
+      source: repo.html_url
+    });
+  }
+
+  grid.replaceChildren(...list.map(card));
+  statusEl.textContent = repos
+    ? `${list.length} project${list.length === 1 ? '' : 's'}, list refreshed from GitHub`
+    : `${list.length} project${list.length === 1 ? '' : 's'}`;
+}
+main();
+</script>
+</body>
+</html>
