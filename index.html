@@ -5,137 +5,262 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Berzescu</title>
 <meta name="description" content="Projects by Gabriel Berzescu, live in the browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23d9763f' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d9763f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07040f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe66b'/%3E%3Cstop offset='1' stop-color='%23ff2bd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='%230b0616'/%3E%3Ccircle cx='16' cy='16' r='11' fill='url(%23g)'/%3E%3Cpath d='M0 17h32v1.8H0zM0 21h32v2.4H0zM0 25.2h32v3H0z' fill='%230b0616'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/tilt-neon-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Tilt Neon and Oxanium, both under the SIL Open Font License (see fonts/). Served from here, not from a font service. */
+  @font-face { font-family: "Tilt Neon"; font-weight: 400; font-display: swap; src: url(fonts/tilt-neon-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Tilt Neon"; font-weight: 400; font-display: swap; src: url(fonts/tilt-neon-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Oxanium"; font-weight: 300 800; font-display: swap; src: url(fonts/oxanium-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Oxanium"; font-weight: 300 800; font-display: swap; src: url(fonts/oxanium-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
   :root {
-    --bg: #f6f3ee;
-    --surface: #fffdf9;
-    --ink: #1c1a17;
-    --muted: #6b655c;
-    --line: #e2dcd1;
-    --accent: #b9551f;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111315;
-      --surface: #181b1e;
-      --ink: #ece8e1;
-      --muted: #979087;
-      --line: #2a2e32;
-      --accent: #e58a55;
-    }
+    --bg: #07040f;
+    --panel-a: #130b24;
+    --panel-b: #0c0717;
+    --edge: #2c2049;
+    --text: #efe9ff;
+    --muted: #aaa0c9;
+    --dim: #71678f;
+    --mag: #ff2bd6;
+    --cyan: #22e6ff;
+    --gold: #ffd45c;
+    --led-off: #1c1432;
+    --ui: "Oxanium", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --sign: "Tilt Neon", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  ::selection { background: var(--mag); color: #fff; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    font: 400 17px/1.55 var(--ui);
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--cyan); }
 
-  header { padding: 72px 0 40px; }
+  /* ------------------------------------------------------------ the dusk */
+  .hero {
+    --sun: clamp(170px, 27vw, 250px);
+    --floor: clamp(84px, 12vw, 136px);
+    --cell: clamp(30px, 3.6vw, 48px);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(40px, 7vw, 76px) 0 calc(var(--sun) * .68 + 34px + var(--floor));
+  }
+  .scene { position: absolute; inset: 0; pointer-events: none; }
+  .sky {
+    position: absolute; inset: 0 0 var(--floor) 0;
+    background:
+      linear-gradient(to top, rgba(255, 60, 150, .5), rgba(150, 30, 150, .26) 70px, transparent 230px),
+      linear-gradient(to bottom, var(--bg), #0e0722 55%, #190a33);
+  }
+  .stars {
+    position: absolute; inset: 0 0 var(--floor) 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 23px 31px, #fff, transparent 75%),
+      radial-gradient(1.2px 1.2px at 97px 121px, #fff, transparent 75%),
+      radial-gradient(1.9px 1.9px at 151px 67px, #cfeaff, transparent 75%),
+      radial-gradient(1.3px 1.3px at 61px 173px, #ffd9f6, transparent 75%),
+      radial-gradient(1.5px 1.5px at 233px 19px, #fff, transparent 75%);
+    background-size: 211px 173px, 263px 197px, 317px 229px, 181px 251px, 389px 149px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 88%);
+            mask-image: linear-gradient(to bottom, #000 35%, transparent 88%);
+  }
+  .halo {
+    position: absolute; left: 50%; bottom: calc(var(--floor) - var(--sun) * .55);
+    width: calc(var(--sun) * 2.6); height: calc(var(--sun) * 2.6); transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 120, 170, .42), rgba(255, 43, 214, .16) 45%, transparent 72%);
+  }
+  .sunbox {
+    position: absolute; left: 50%; bottom: var(--floor);
+    width: var(--sun); height: calc(var(--sun) * .68); transform: translateX(-50%);
+    overflow: hidden;
+  }
+  .sun { position: absolute; top: 0; left: 0; width: var(--sun); height: var(--sun); display: block; }
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor); overflow: hidden;
+    background: linear-gradient(#220a3c, var(--bg) 85%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent);
+            mask-image: linear-gradient(to bottom, #000 25%, transparent);
+  }
+  .plane {
+    position: absolute; left: -70%; right: -70%; top: 0; height: 640px;
+    transform-origin: 50% 0; transform: perspective(300px) rotateX(64deg);
+    background-image:
+      linear-gradient(to bottom, rgba(255, 43, 214, .95) 2px, transparent 2px),
+      linear-gradient(to right, rgba(255, 43, 214, .95) 2px, transparent 2px);
+    background-size: var(--cell) var(--cell); background-position: 50% 0;
+    animation: drive 1.071s linear infinite;      /* one line every two beats at 112 BPM, Night Rider's tempo */
+  }
+  @keyframes drive { to { background-position: 50% var(--cell); } }
+  /* haze where the floor meets the sky; it also hides the far lines running together */
+  .floor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 43, 214, .5), transparent 36%); }
+  .horizon {
+    position: absolute; left: 0; right: 0; bottom: var(--floor); height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mag) 18%, #ffd9f6 50%, var(--mag) 82%, transparent);
+    box-shadow: 0 0 14px var(--mag), 0 0 40px rgba(255, 43, 214, .55);
+  }
+  .top { position: relative; text-align: center; }
   h1 {
     margin: 0;
-    font: 500 clamp(2.4rem, 7vw, 4.2rem)/1.02 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+    font: 400 clamp(2.7rem, 8.6vw, 5.5rem)/1.05 var(--sign);
+    letter-spacing: .01em;
+    color: #fff4fd;
+    text-shadow: 0 0 2px #fff, 0 0 9px #ff8be9, 0 0 22px var(--mag), 0 0 50px rgba(255, 43, 214, .8), 0 0 110px rgba(255, 43, 214, .45);
   }
-  .lede { margin: 18px 0 0; max-width: 34em; color: var(--muted); font-size: 1.1rem; }
-  .lede a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  h1 span { display: inline-block; }
+  h1 .b {
+    color: #f1feff;
+    text-shadow: 0 0 2px #fff, 0 0 9px #8cf3ff, 0 0 22px var(--cyan), 0 0 50px rgba(34, 230, 255, .75), 0 0 110px rgba(34, 230, 255, .4);
+    animation: flicker 11s linear infinite;
+  }
+  @keyframes flicker { 0%, 91%, 93%, 96%, 100% { opacity: 1; } 92% { opacity: .62; } 94.5% { opacity: .4; } }
+  .lede { margin: 20px auto 0; max-width: 35em; color: var(--muted); font-size: 1.08rem; text-wrap: balance; }
+  .lede a { text-decoration: none; border-bottom: 1px solid rgba(34, 230, 255, .5); transition: text-shadow .2s, border-color .2s; }
+  .lede a:hover { text-shadow: 0 0 12px rgba(34, 230, 255, .8); border-color: var(--cyan); }
 
+  /* ----------------------------------------------------------- sections */
+  #sections { padding: 34px 0 16px; min-height: 40vh; }
+  .cat {
+    display: flex; align-items: center; gap: 14px;
+    margin: 0 0 22px;
+    font: 600 .84rem/1 var(--ui); letter-spacing: .34em; text-transform: uppercase;
+    color: var(--cyan); text-shadow: 0 0 14px rgba(34, 230, 255, .55);
+  }
+  .cat::before { content: ""; width: 9px; height: 9px; background: var(--mag); box-shadow: 0 0 10px var(--mag); transform: rotate(45deg); }
+  .cat::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(34, 230, 255, .55), rgba(255, 43, 214, .35) 55%, transparent); }
+  .cat span { order: 3; color: var(--dim); letter-spacing: .12em; text-shadow: none; font-variant-numeric: tabular-nums; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
-    gap: 24px;
-    padding: 0 0 56px;
+    gap: 26px;
+    padding: 0 0 60px;
     list-style: none;
     margin: 0;
   }
-  .cat {
-    margin: 0 0 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-    font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--muted);
-    display: flex; justify-content: space-between; align-items: baseline;
+
+  /* -------------------------------------------------------------- cards */
+  .cell { transition: transform .25s ease, filter .25s ease; filter: drop-shadow(0 0 0 rgba(255, 43, 214, 0)); }
+  .cell:hover, .cell:focus-within {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 13px rgba(255, 43, 214, .5)) drop-shadow(0 0 34px rgba(34, 230, 255, .2));
   }
-  .cat span { font-weight: 400; letter-spacing: .04em; }
-  #sections { padding-bottom: 16px; }
+  /* cut corners: the outer shape is the border colour, the inner one sits a pixel inside it */
   .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    --cut: 20px;
+    position: relative; height: 100%; display: flex; padding: 1px;
+    background: var(--edge);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   }
-  .card:hover, .card:focus-within {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 14px 34px -18px rgb(0 0 0 / .45);
+  .cell:hover .card, .cell:focus-within .card { background: linear-gradient(135deg, var(--cyan), var(--mag)); }
+  .in {
+    --c: calc(var(--cut) - .59px);
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, var(--panel-a), var(--panel-b));
+    clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
   }
   .shot {
     aspect-ratio: 16 / 10;
-    background: var(--line) center / cover no-repeat;
-    display: grid;
-    place-items: center;
+    background: #150d28 center / cover no-repeat;
+    display: grid; place-items: center;
     overflow: hidden;
+    border-bottom: 1px solid var(--edge);
   }
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-  .card:hover .shot img { transform: scale(1.03); }
-  .shot .glyph {
-    font: 500 5rem/1 "Iowan Old Style", Palatino, Georgia, serif;
-    color: rgb(255 255 255 / .9);
-  }
-  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .tag {
-    font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--accent); font-weight: 600;
-  }
-  .card h3 {
-    margin: 0;
-    font: 500 1.6rem/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  }
-  .card h3 a { color: inherit; text-decoration: none; }
+  .cell:hover .shot img { transform: scale(1.035); }
+  .shot .glyph { font: 400 5.2rem/1 var(--sign); color: #fff; text-shadow: 0 0 12px #fff, 0 0 34px var(--mag); }
+  .body { padding: 19px 22px 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .tag { font: 600 .7rem/1.2 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--cyan); }
+  .card h3 { margin: 0; font: 600 1.55rem/1.15 var(--ui); letter-spacing: .01em; }
+  .card h3 a { color: #fff; text-decoration: none; transition: text-shadow .25s; }
   .card h3 a::after { content: ""; position: absolute; inset: 0; }
   .card h3 a:focus-visible { outline: none; }
-  .card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .blurb { margin: 0; color: var(--muted); font-size: .98rem; }
+  .cell:hover h3 a, .cell:focus-within h3 a { text-shadow: 0 0 16px rgba(255, 43, 214, .85); }
+  .blurb { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.55; }
+
+  /* lines of code: a level meter, logarithmic like one. Each block of six lights is ten times the one before. */
+  .loc { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 14px; }
+  .leds { flex: 1; min-width: 0; display: flex; gap: 2px; height: 9px; }
+  .leds i { flex: 1; background: var(--led-off); }
+  .leds i:nth-child(6n + 1):not(:first-child) { margin-left: 5px; }
+  .leds i.on { background: var(--c); box-shadow: 0 0 7px var(--c); }
+  .cell.wait .leds i.on { background: var(--led-off); box-shadow: none; }
+  .cell.seen .leds i.on { animation: lit .45s ease-out both; animation-delay: calc(var(--i) * 30ms); }
+  @keyframes lit { from { background: var(--led-off); box-shadow: none; } }
+  .loc b { font: 600 1rem/1 var(--ui); letter-spacing: .03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .loc small { font: 500 .66rem/1 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-left: 6px; }
+
   .meta {
-    margin-top: auto; padding-top: 12px;
+    padding-top: 6px;
     display: flex; justify-content: space-between; gap: 12px;
-    font-size: .82rem; color: var(--muted);
+    font: .76rem/1.4 var(--mono); color: var(--dim);
   }
-  .meta a { position: relative; z-index: 1; color: inherit; text-underline-offset: 3px; }
-  .meta a:hover { color: var(--accent); }
+  .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta a { position: relative; z-index: 1; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--dim); }
+  .meta a:hover { color: var(--cyan); border-color: var(--cyan); }
 
   footer {
-    border-top: 1px solid var(--line);
-    padding: 24px 0 48px;
-    font-size: .85rem; color: var(--muted);
-    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+    margin-top: 8px; padding: 22px 0 52px;
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, rgba(34, 230, 255, .5), rgba(255, 43, 214, .4), transparent) 1;
+    font-size: .84rem; color: var(--dim);
+    display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between;
   }
-  footer a { color: inherit; text-underline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  footer b { color: var(--muted); font-weight: 500; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Gabriel Berzescu</h1>
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="halo"></div>
+    <div class="sunbox">
+      <svg class="sun" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff59a"/><stop offset=".34" stop-color="#ffc94f"/>
+            <stop offset=".6" stop-color="#ff7a6b"/><stop offset=".86" stop-color="#ff2bd6"/>
+          </linearGradient>
+          <mask id="sun-bands">
+            <rect width="200" height="200" fill="#fff"/>
+            <path fill="#000" d="M0 78h200v2.5H0zM0 91h200v4H0zM0 104.5h200v5.5H0zM0 118.5h200v7H0zM0 133h200v8.5H0zM0 148h200v10H0z"/>
+          </mask>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#sun-fill)" mask="url(#sun-bands)"/>
+      </svg>
+    </div>
+    <div class="floor"><div class="plane"></div></div>
+    <div class="horizon"></div>
+  </div>
+  <div class="wrap top">
+    <h1><span>Gabriel</span> <span class="b">Berzescu</span></h1>
     <p class="lede">Things I've made that run in the browser. Pick one and it opens right here.
       The rest of my work is on <a id="gh" href="https://github.com/gabriel-berzescu">GitHub</a>.</p>
-  </header>
+  </div>
+</header>
 
+<div class="wrap">
   <main id="sections" aria-live="polite"></main>
 
   <footer>
     <span id="status"></span>
+    <span id="legend" hidden>The meters are logarithmic: each block of six lights is ten times the one before, from 100 lines to a million.</span>
     <span>Served by GitHub Pages</span>
   </footer>
 </div>
@@ -146,11 +271,16 @@
  *   1. projects.json  - hand-written titles, blurbs, images, order (listed first, in file order)
  *   2. GitHub API     - every public repo of the owner with Pages enabled (added automatically)
  * If the API is unreachable or rate-limited, the hand-written entries still render.
+ *
+ * lines.json holds the lines of code of each project. tools/count-lines.mjs writes it; a workflow runs
+ * that every day. A project that is not in it yet simply has no meter.
  */
 const CACHE_KEY = 'pages-index-repos-v1';
 const CACHE_MS = 10 * 60 * 1000;
+const LEDS = 24, LOG_MIN = 2, LOG_MAX = 6;          // the meter runs from 10^2 to 10^6 lines, six lights a decade
 const sections = document.getElementById('sections');
 const statusEl = document.getElementById('status');
+const fmt = n => n.toLocaleString('en-US');
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
@@ -193,37 +323,61 @@ async function fetchRepos(owner) {
   return repos;
 }
 
+function meter(loc) {
+  const level = (Math.log10(Math.max(loc.lines, 1)) - LOG_MIN) / (LOG_MAX - LOG_MIN) * LEDS;
+  const lit = Math.max(1, Math.min(LEDS, Math.round(level)));
+  const leds = el('span', { class: 'leds', 'aria-hidden': 'true' });
+  for (let i = 0; i < LEDS; i++) {
+    const led = el('i', i < lit ? { class: 'on' } : {});
+    led.style.setProperty('--i', i);
+    led.style.setProperty('--c', `hsl(${Math.round(186 + 126 * i / (LEDS - 1))} 100% 60%)`);   // cyan up to magenta
+    leds.append(led);
+  }
+  const mix = Object.entries(loc.languages || {}).map(([l, n]) => `${l} ${fmt(n)}`).join(' · ');
+  return el('div', { class: 'loc', title: `${mix}${mix ? ', in ' : ''}${fmt(loc.files)} file${loc.files === 1 ? '' : 's'}` },
+    leds,
+    el('span', {}, el('b', {}, fmt(loc.lines)), el('small', {}, loc.lines === 1 ? 'line' : 'lines')));
+}
+
 function card(p) {
   const shot = el('div', { class: 'shot' });
   if (p.image) {
     shot.append(el('img', { src: p.image, alt: '', loading: 'lazy' }));
   } else {
     const h = hue(p.name);
-    shot.style.background = `linear-gradient(135deg, hsl(${h} 45% 34%), hsl(${(h + 50) % 360} 55% 22%))`;
+    shot.style.background = `linear-gradient(135deg, hsl(${h} 70% 26%), hsl(${(h + 60) % 360} 80% 12%))`;
     shot.append(el('span', { class: 'glyph', 'aria-hidden': 'true' }, p.title.charAt(0)));
   }
   const meta = el('div', { class: 'meta' },
     el('span', {}, p.url.replace(/^https?:\/\//, '')),
     p.source ? el('a', { href: p.source }, 'Source') : null);
-  return el('li', { class: 'card' },
-    shot,
-    el('div', { class: 'body' },
-      p.tag ? el('span', { class: 'tag' }, p.tag) : null,
-      el('h3', {}, el('a', { href: p.url }, p.title)),
-      p.blurb ? el('p', { class: 'blurb' }, p.blurb) : null,
-      meta));
+  return el('li', { class: 'cell' },
+    el('div', { class: 'card' },
+      el('div', { class: 'in' },
+        shot,
+        el('div', { class: 'body' },
+          p.tag ? el('span', { class: 'tag' }, p.tag) : null,
+          el('h3', {}, el('a', { href: p.url }, p.title)),
+          p.blurb ? el('p', { class: 'blurb' }, p.blurb) : null,
+          p.loc ? meter(p.loc) : el('div', { class: 'loc' }),
+          meta))));
+}
+
+async function getJSON(url) {
+  try {
+    const r = await fetch(url, { cache: 'no-cache' });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
 }
 
 async function main() {
-  let cfg = { owner: 'gabriel-berzescu', projects: {}, hide: [] };
-  try {
-    const r = await fetch('projects.json', { cache: 'no-cache' });
-    if (r.ok) cfg = { ...cfg, ...(await r.json()) };
-  } catch {}
+  const [cfgFile, linesFile] = await Promise.all([getJSON('projects.json'), getJSON('lines.json')]);
+  const cfg = { owner: 'gabriel-berzescu', projects: {}, hide: [], ...(cfgFile || {}) };
   const owner = cfg.owner;
   const site = `https://${owner}.github.io`;
   const rootNames = new Set([`${owner}.github.io`.toLowerCase(), 'github-pages-root']);
   const hidden = new Set((cfg.hide || []).map(s => s.toLowerCase()));
+  const locOf = new Map(Object.entries((linesFile && linesFile.projects) || {}).map(([k, v]) => [k.toLowerCase(), v]));
   document.getElementById('gh').href = `https://github.com/${owner}`;
 
   let repos = null;
@@ -245,7 +399,8 @@ async function main() {
       blurb: o.blurb || (repo && repo.description) || '',
       image: o.image, tag: o.tag, category: o.category,
       url: o.url || `${site}/${real}/`,
-      source: o.source || (repo ? repo.html_url : `https://github.com/${owner}/${real}`)
+      source: o.source || (repo ? repo.html_url : `https://github.com/${owner}/${real}`),
+      loc: locOf.get(key)
     });
   }
   for (const repo of repos || []) {
@@ -256,7 +411,8 @@ async function main() {
       title: prettify(repo.name),
       blurb: repo.description || '',
       url: `${site}/${repo.name}/`,
-      source: repo.html_url
+      source: repo.html_url,
+      loc: locOf.get(key)
     });
   }
 
@@ -273,13 +429,29 @@ async function main() {
   for (const [name, items] of groups) {
     if (!items.length) continue;
     out.push(el('section', {},
-      el('h2', { class: 'cat' }, name, el('span', {}, String(items.length))),
+      el('h2', { class: 'cat' }, name, el('span', {}, String(items.length).padStart(2, '0'))),
       el('ul', { class: 'grid' }, ...items.map(card))));
   }
   sections.replaceChildren(...out);
-  statusEl.textContent = repos
-    ? `${list.length} project${list.length === 1 ? '' : 's'}, list refreshed from GitHub`
-    : `${list.length} project${list.length === 1 ? '' : 's'}`;
+
+  // the meters light up, low to high, when their card first comes into view
+  const cells = [...sections.querySelectorAll('.cell')];
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.replace('wait', 'seen'); io.unobserve(e.target); }
+    }, { threshold: 0.35 });
+    for (const c of cells) { c.classList.add('wait'); io.observe(c); }
+  }
+
+  const counted = list.filter(p => p.loc);
+  const total = counted.reduce((s, p) => s + p.loc.lines, 0);
+  const parts = [`${list.length} project${list.length === 1 ? '' : 's'}`];
+  if (counted.length) {
+    parts.push(`${fmt(total)} lines of code`);
+    document.getElementById('legend').hidden = false;
+  }
+  statusEl.textContent = parts.join(', ') + (repos ? ', list refreshed from GitHub' : '');
+  if (counted.length && linesFile.updated) statusEl.title = `Lines counted on ${linesFile.updated}: ${linesFile.counted}.`;
 }
 main();
 </script>

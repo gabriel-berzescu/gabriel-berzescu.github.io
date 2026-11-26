@@ -61,7 +61,11 @@
       "title": "Atelier",
       "blurb": "A place where Claude paints. Every brushstroke placed by hand, and you can watch each painting being made.",
       "image": "thumbs/atelier.jpg",
-      "tag": "Paintings"
+      "tag": "Paintings",
+      "lines": {
+        "exclude": ["paintings/*/index.html"],
+        "include": { "paintings/*/score.txt": "Score" }
+      }
     },
     "monitoring-the-situation": {
       "category": "Misc",

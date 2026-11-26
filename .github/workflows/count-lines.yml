@@ -1,0 +1,44 @@
+name: Count lines of code
+
+# Recounts every project's lines of code and commits lines.json when a number has changed.
+# Runs every night, when the project list or the counting rules change, and by hand.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - projects.json
+      - tools/count-lines.mjs
+      - .github/workflows/count-lines.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: count-lines
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count
+        run: node tools/count-lines.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit lines.json if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- lines.json)" ]; then
+            echo "lines.json is unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lines.json
+          git commit -m "Lines of code: recount"
+          git pull --rebase --quiet
+          git push
