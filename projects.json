@@ -35,19 +35,19 @@
       "image": "thumbs/neon-racer.jpg",
       "tag": "Racing game"
     },
-    "walker": {
-      "category": "Games",
-      "title": "Walker",
-      "blurb": "A very relaxing walk through an infinite neon city. No enemies, no timers, no fail states: just rain, fog, generative music and streets that go on forever.",
-      "image": "thumbs/walker.jpg",
-      "tag": "A place to walk"
-    },
     "Night-Rider": {
       "category": "Games",
       "title": "Night Rider",
       "blurb": "A two-lane freeway at night that plays synthwave. Every car in the slow lane is a note of the chord: pass it and it sounds, and the later you swerve, the brighter.",
       "image": "thumbs/night-rider.jpg",
       "tag": "Rhythm game"
+    },
+    "walker": {
+      "category": "Games",
+      "title": "Walker",
+      "blurb": "A very relaxing walk through an infinite neon city. No enemies, no timers, no fail states: just rain, fog, generative music and streets that go on forever.",
+      "image": "thumbs/walker.jpg",
+      "tag": "A place to walk"
     },
     "cyber-mandala": {
       "category": "Misc",
