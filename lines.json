@@ -1,0 +1,96 @@
+{
+  "updated": "2026-11-26",
+  "counted": "lines that are neither blank nor only a comment, in tracked source files; vendored, minified and generated files left out",
+  "total": 177355,
+  "projects": {
+    "Xeno-Racer": {
+      "lines": 136657,
+      "files": 554,
+      "languages": {
+        "TypeScript": 133888,
+        "CSS": 1411,
+        "JavaScript": 1132,
+        "HTML": 219,
+        "Batch": 7
+      }
+    },
+    "ebb": {
+      "lines": 4664,
+      "files": 39,
+      "languages": {
+        "TypeScript": 4101,
+        "JavaScript": 518,
+        "HTML": 38,
+        "Batch": 7
+      }
+    },
+    "Neon-Flight": {
+      "lines": 6909,
+      "files": 59,
+      "languages": {
+        "TypeScript": 6045,
+        "JavaScript": 606,
+        "C++": 173,
+        "HTML": 78,
+        "Batch": 7
+      }
+    },
+    "Neon-Racer": {
+      "lines": 18253,
+      "files": 97,
+      "languages": {
+        "TypeScript": 17808,
+        "JavaScript": 331,
+        "HTML": 107,
+        "Batch": 7
+      }
+    },
+    "Night-Rider": {
+      "lines": 1091,
+      "files": 1,
+      "languages": {
+        "HTML": 1091
+      }
+    },
+    "walker": {
+      "lines": 1153,
+      "files": 6,
+      "languages": {
+        "JavaScript": 879,
+        "HTML": 274
+      }
+    },
+    "cyber-mandala": {
+      "lines": 397,
+      "files": 6,
+      "languages": {
+        "TypeScript": 376,
+        "HTML": 11,
+        "CSS": 10
+      }
+    },
+    "atelier": {
+      "lines": 5397,
+      "files": 9,
+      "languages": {
+        "Score": 4355,
+        "JavaScript": 959,
+        "HTML": 83
+      }
+    },
+    "monitoring-the-situation": {
+      "lines": 886,
+      "files": 1,
+      "languages": {
+        "HTML": 886
+      }
+    },
+    "toys": {
+      "lines": 1948,
+      "files": 6,
+      "languages": {
+        "HTML": 1948
+      }
+    }
+  }
+}
