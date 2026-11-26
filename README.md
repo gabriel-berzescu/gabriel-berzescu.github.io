@@ -69,8 +69,9 @@ repository that has had no activity for 60 days; running the workflow once by ha
 ## The look
 
 A synthwave dusk, after the games it lists: a striped sun going down behind a grid, the name as a neon sign, cards with
-cut corners. The grid moves one line every two beats at 112 BPM, which is Night Rider's tempo. Everything is plain CSS
-and one inline SVG; with "reduce motion" set, nothing moves.
+cut corners. Everything is plain CSS and one inline SVG. The grid stands still (it moved at first, and that was a little
+seasick-making). The only things that move are a rare flicker in the name and the meters lighting up once; with "reduce
+motion" set, nothing does.
 
 The two typefaces are served from `fonts/`, not from a font service: [Tilt Neon](https://github.com/googlefonts/Tilt-Fonts)
 for the name and [Oxanium](https://github.com/sevmeyer/oxanium) for everything else, both under the SIL Open Font
