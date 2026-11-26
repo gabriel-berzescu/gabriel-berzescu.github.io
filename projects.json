@@ -42,6 +42,13 @@
       "image": "thumbs/walker.jpg",
       "tag": "A place to walk"
     },
+    "Night-Rider": {
+      "category": "Games",
+      "title": "Night Rider",
+      "blurb": "A two-lane freeway at night that plays synthwave. Every car in the slow lane is a note of the chord: pass it and it sounds, and the later you swerve, the brighter.",
+      "image": "thumbs/night-rider.jpg",
+      "tag": "Rhythm game"
+    },
     "cyber-mandala": {
       "category": "Misc",
       "title": "Cyber Mandala",
@@ -66,7 +73,7 @@
     "toys": {
       "category": "Misc",
       "title": "Toys",
-      "blurb": "Five small things to play with: ink, a murmuration of birds, a black hole, a hanging mobile and a night drive.",
+      "blurb": "Four small things to play with: ink, a murmuration of birds, a black hole and a hanging mobile.",
       "image": "thumbs/toys.jpg",
       "tag": "Small experiments"
     }
