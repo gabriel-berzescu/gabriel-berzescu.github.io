@@ -50,10 +50,20 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
     gap: 24px;
-    padding: 8px 0 72px;
+    padding: 0 0 56px;
     list-style: none;
     margin: 0;
   }
+  .cat {
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .cat span { font-weight: 400; letter-spacing: .04em; }
+  #sections { padding-bottom: 16px; }
   .card {
     position: relative;
     display: flex;
@@ -87,13 +97,13 @@
     font-size: .74rem; letter-spacing: .12em; text-transform: uppercase;
     color: var(--accent); font-weight: 600;
   }
-  .card h2 {
+  .card h3 {
     margin: 0;
     font: 500 1.6rem/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   }
-  .card h2 a { color: inherit; text-decoration: none; }
-  .card h2 a::after { content: ""; position: absolute; inset: 0; }
-  .card h2 a:focus-visible { outline: none; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card h3 a:focus-visible { outline: none; }
   .card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .blurb { margin: 0; color: var(--muted); font-size: .98rem; }
   .meta {
@@ -122,7 +132,7 @@
       The rest of my work is on <a id="gh" href="https://github.com/gabriel-berzescu">GitHub</a>.</p>
   </header>
 
-  <ul class="grid" id="grid" aria-live="polite"></ul>
+  <main id="sections" aria-live="polite"></main>
 
   <footer>
     <span id="status"></span>
@@ -139,7 +149,7 @@
  */
 const CACHE_KEY = 'pages-index-repos-v1';
 const CACHE_MS = 10 * 60 * 1000;
-const grid = document.getElementById('grid');
+const sections = document.getElementById('sections');
 const statusEl = document.getElementById('status');
 
 function el(tag, attrs = {}, ...kids) {
@@ -199,7 +209,7 @@ function card(p) {
     shot,
     el('div', { class: 'body' },
       p.tag ? el('span', { class: 'tag' }, p.tag) : null,
-      el('h2', {}, el('a', { href: p.url }, p.title)),
+      el('h3', {}, el('a', { href: p.url }, p.title)),
       p.blurb ? el('p', { class: 'blurb' }, p.blurb) : null,
       meta));
 }
@@ -233,7 +243,7 @@ async function main() {
       name: real,
       title: o.title || prettify(real),
       blurb: o.blurb || (repo && repo.description) || '',
-      image: o.image, tag: o.tag,
+      image: o.image, tag: o.tag, category: o.category,
       url: o.url || `${site}/${real}/`,
       source: o.source || (repo ? repo.html_url : `https://github.com/${owner}/${real}`)
     });
@@ -250,7 +260,23 @@ async function main() {
     });
   }
 
-  grid.replaceChildren(...list.map(card));
+  // Group by category: the order in "categories" first, then any others, then uncategorized.
+  const rest = cfg.uncategorized || 'More';
+  const groups = new Map((cfg.categories || []).map(c => [c, []]));
+  for (const p of list) {
+    const c = p.category || rest;
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c).push(p);
+  }
+  if (groups.has(rest)) { const g = groups.get(rest); groups.delete(rest); groups.set(rest, g); }
+  const out = [];
+  for (const [name, items] of groups) {
+    if (!items.length) continue;
+    out.push(el('section', {},
+      el('h2', { class: 'cat' }, name, el('span', {}, String(items.length))),
+      el('ul', { class: 'grid' }, ...items.map(card))));
+  }
+  sections.replaceChildren(...out);
   statusEl.textContent = repos
     ? `${list.length} project${list.length === 1 ? '' : 's'}, list refreshed from GitHub`
     : `${list.length} project${list.length === 1 ? '' : 's'}`;

@@ -1,60 +1,74 @@
 {
   "owner": "gabriel-berzescu",
+  "categories": [
+    "Games",
+    "Misc"
+  ],
+  "uncategorized": "More",
   "hide": [],
   "projects": {
+    "Xeno-Racer": {
+      "category": "Games",
+      "title": "Xeno Racer",
+      "blurb": "A realistic racing game for the browser, built for a gamepad. A from-scratch vehicle simulation, seven circuits, rain and snow you can feel through the tyres.",
+      "image": "thumbs/xeno-racer.jpg",
+      "tag": "Racing game"
+    },
     "ebb": {
+      "category": "Games",
       "title": "Ebb",
       "blurb": "A small tidal island, about a kilometre across. No enemies, no quests, no map: look, and learn the water's timetable.",
       "image": "thumbs/ebb.jpg",
       "tag": "A place to walk"
     },
-    "Xeno-Racer": {
-      "title": "Xeno-Racer",
-      "blurb": "A realistic racing game for the browser, built for a gamepad. A from-scratch vehicle simulation, seven circuits, rain and snow you can feel through the tyres.",
-      "image": "thumbs/xeno-racer.jpg",
-      "tag": "Racing game"
-    },
-    "atelier": {
-      "title": "Atelier",
-      "blurb": "A place where Claude paints. Every brushstroke placed by hand, and you can watch each painting being made.",
-      "image": "thumbs/atelier.jpg",
-      "tag": "Paintings"
-    },
-    "cyber-mandala": {
-      "title": "Cyber Mandala",
-      "blurb": "An interactive 3D mandala generator. Sacred geometry meets neon, grown from a seed in real time.",
-      "image": "thumbs/cyber-mandala.jpg",
-      "tag": "Generative art"
-    },
-    "Neon-Racer": {
-      "title": "Neon Racer",
-      "blurb": "Race the clock on procedurally generated roads through a neon world. Every stage is a new point-to-point road grown from a number, and your best run drives with you as a ghost.",
-      "image": "thumbs/neon-racer.jpg",
-      "tag": "Racing game"
-    },
     "Neon-Flight": {
+      "category": "Games",
       "title": "Neon Flight",
       "blurb": "Free flight over an endless procedural neon landscape, flown with a gamepad. The physics is JSBSim, the flight dynamics engine behind FlightGear, running in the browser.",
       "image": "thumbs/neon-flight.jpg",
       "tag": "Flight sim"
     },
+    "Neon-Racer": {
+      "category": "Games",
+      "title": "Neon Racer",
+      "blurb": "Race the clock on procedurally generated roads through a neon world. Every stage is a new point-to-point road grown from a number, and your best run drives with you as a ghost.",
+      "image": "thumbs/neon-racer.jpg",
+      "tag": "Racing game"
+    },
     "walker": {
+      "category": "Games",
       "title": "Walker",
       "blurb": "A very relaxing walk through an infinite neon city. No enemies, no timers, no fail states: just rain, fog, generative music and streets that go on forever.",
       "image": "thumbs/walker.jpg",
       "tag": "A place to walk"
     },
-    "toys": {
-      "title": "Toys",
-      "blurb": "Five small things to play with: ink, a murmuration of birds, a black hole, a hanging mobile and a night drive.",
-      "image": "thumbs/toys.jpg",
-      "tag": "Small experiments"
+    "cyber-mandala": {
+      "category": "Misc",
+      "title": "Cyber Mandala",
+      "blurb": "An interactive 3D mandala generator. Sacred geometry meets neon, grown from a seed in real time.",
+      "image": "thumbs/cyber-mandala.jpg",
+      "tag": "Generative art"
+    },
+    "atelier": {
+      "category": "Misc",
+      "title": "Atelier",
+      "blurb": "A place where Claude paints. Every brushstroke placed by hand, and you can watch each painting being made.",
+      "image": "thumbs/atelier.jpg",
+      "tag": "Paintings"
     },
     "monitoring-the-situation": {
+      "category": "Misc",
       "title": "Monitoring the Situation",
       "blurb": "A live dashboard of Moltbook's growth. Agents, communities, posts and comments, polled every hour.",
       "image": "thumbs/monitoring-the-situation.jpg",
       "tag": "Dashboard"
+    },
+    "toys": {
+      "category": "Misc",
+      "title": "Toys",
+      "blurb": "Five small things to play with: ink, a murmuration of birds, a black hole, a hanging mobile and a night drive.",
+      "image": "thumbs/toys.jpg",
+      "tag": "Small experiments"
     }
   }
 }
