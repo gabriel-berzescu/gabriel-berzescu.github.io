@@ -1,7 +1,7 @@
 {
   "updated": "2026-11-29",
   "counted": "lines that are neither blank nor only a comment, in tracked source files; vendored, minified and generated files left out",
-  "total": 184621,
+  "total": 216919,
   "projects": {
     "Xeno-Racer": {
       "lines": 143923,
@@ -22,6 +22,14 @@
         "JavaScript": 518,
         "HTML": 38,
         "Batch": 7
+      }
+    },
+    "Ting": {
+      "lines": 32298,
+      "files": 62,
+      "languages": {
+        "JavaScript": 31740,
+        "HTML": 558
       }
     },
     "Neon-Flight": {
