@@ -21,6 +21,13 @@
       "image": "thumbs/ebb.jpg",
       "tag": "A place to walk"
     },
+    "Ting": {
+      "category": "Games",
+      "title": "Ting",
+      "blurb": "A wordless point-and-click about a chipped tea bowl, a jackdaw and a perfect white circle. Ink and wash painted in code: sixteen scenes, about an hour.",
+      "image": "thumbs/ting.jpg",
+      "tag": "Point-and-click"
+    },
     "Neon-Flight": {
       "category": "Games",
       "title": "Neon Flight",
