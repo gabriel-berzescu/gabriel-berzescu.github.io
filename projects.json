@@ -5,7 +5,7 @@
     "Misc"
   ],
   "uncategorized": "More",
-  "hide": [],
+  "hide": ["gab.ro"],
   "projects": {
     "Xeno-Racer": {
       "category": "Games",
