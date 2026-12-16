@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "counted": "lines that are neither blank nor only a comment, in tracked source files; vendored, minified and generated files left out",
-  "total": 221459,
+  "total": 224498,
   "projects": {
     "Xeno-Racer": {
       "lines": 143923,
@@ -68,6 +68,15 @@
         "HTML": 274
       }
     },
+    "calendar": {
+      "lines": 7426,
+      "files": 49,
+      "languages": {
+        "TypeScript": 5609,
+        "JavaScript": 1798,
+        "HTML": 19
+      }
+    },
     "cyber-mandala": {
       "lines": 397,
       "files": 6,
@@ -98,15 +107,6 @@
       "files": 6,
       "languages": {
         "HTML": 1948
-      }
-    },
-    "calendar": {
-      "lines": 4387,
-      "files": 34,
-      "languages": {
-        "TypeScript": 3463,
-        "JavaScript": 905,
-        "HTML": 19
       }
     }
   }
