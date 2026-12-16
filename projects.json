@@ -56,6 +56,16 @@
       "image": "thumbs/walker.jpg",
       "tag": "A place to walk"
     },
+    "calendar": {
+      "category": "Misc",
+      "title": "Calendar",
+      "blurb": "The year drawn as the Earth's real orbit, each day carrying its Moon as it looks at this hour from where you are. No words: travel along the ring, turn on the depth and the years spiral away into the future.",
+      "image": "thumbs/calendar.jpg",
+      "tag": "Sun, Moon and year",
+      "lines": {
+        "exclude": ["src/**/*.generated.ts"]
+      }
+    },
     "cyber-mandala": {
       "category": "Misc",
       "title": "Cyber Mandala",
