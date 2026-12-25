@@ -66,6 +66,13 @@
         "exclude": ["src/**/*.generated.ts"]
       }
     },
+    "hyperpendulum": {
+      "category": "Misc",
+      "title": "Hyperpendulum",
+      "blurb": "A pendulum in two, three and four dimensions, and the figure its sand draws on the floor: a line, a plane, a volume. On one string the fourth dimension adds nothing. Give each axis its own rhythm and the thread fills the room, and sounds as a chord.",
+      "image": "thumbs/hyperpendulum.jpg",
+      "tag": "A pendulum in 4D"
+    },
     "cyber-mandala": {
       "category": "Misc",
       "title": "Cyber Mandala",
