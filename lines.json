@@ -1,16 +1,16 @@
 {
   "updated": "2026-12-26",
   "counted": "lines that are neither blank nor only a comment, in tracked source files; vendored, minified and generated files left out",
-  "total": 264435,
+  "total": 264459,
   "projects": {
     "Xeno-Racer": {
-      "lines": 180867,
+      "lines": 180891,
       "files": 688,
       "languages": {
-        "TypeScript": 177990,
-        "CSS": 1513,
+        "TypeScript": 178001,
+        "CSS": 1516,
         "JavaScript": 1138,
-        "HTML": 219,
+        "HTML": 229,
         "Batch": 7
       }
     },
